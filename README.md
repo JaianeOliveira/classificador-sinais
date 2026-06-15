@@ -4,16 +4,18 @@ Classificação de sinais de trânsito usando técnicas clássicas de visão com
 
 ## Dataset
 
-Baixe o [GTSRB no Kaggle](https://www.kaggle.com/datasets/meowmeowmeowmeowmeow/gtsrb-german-traffic-sign) e extraia em `data/`:
+[GTSRB (German Traffic Sign Recognition Benchmark)](https://www.kaggle.com/datasets/meowmeowmeowmeowmeow/gtsrb-german-traffic-sign) — ~50.000 imagens, 43 classes.
 
+O dataset é baixado automaticamente na primeira execução via `kagglehub`. É necessário ter uma conta no Kaggle e o token configurado:
+
+```bash
+# Instale a CLI do Kaggle e configure o token
+pip install kaggle
+# Coloque seu kaggle.json em ~/.kaggle/kaggle.json
+# (baixe em kaggle.com → Account → API → Create New Token)
 ```
-data/
-  Train/
-    0/ ... 42/
-  Test/
-    *.png
-  Test.csv
-```
+
+Nas execuções seguintes o dataset é lido do cache local, sem novo download.
 
 ## Instalação
 

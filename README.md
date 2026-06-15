@@ -63,15 +63,26 @@ Imagens RGB (64×64 float32 [0,1])
 
 ## Resultados
 
-| Métrica | Valor esperado |
-|---------|---------------|
-| Acurácia geral (test set) | > 80% |
+| Métrica | Valor obtido |
+|---------|-------------|
+| Acurácia geral (test set) | 90.90% |
 
-Visualizações geradas em `outputs/` após `python main.py`:
+### Como interpretar as visualizações
 
-- `confusion_matrix.png` — heatmap 43×43
-- `per_class_accuracy.png` — barras ordenadas por acurácia crescente
-- `error_analysis.png` — grade com as 5 classes de menor F1 e exemplos de erro
+**`per_class_accuracy.png`** — comece aqui. Barras ordenadas da menor para a maior acurácia por classe. As barras à esquerda são as classes que o modelo mais erra. Se alguma barra estiver próxima de zero, essa classe está sendo sistematicamente confundida com outra.
+
+**`confusion_matrix.png`** — heatmap 43×43 onde linhas = classe real e colunas = classe predita. A diagonal principal representa os acertos. Manchas brilhantes *fora* da diagonal indicam pares de classes frequentemente confundidos (ex: uma célula brilhante na linha 0, coluna 1 significa que o modelo confunde classe 0 com classe 1).
+
+**`error_analysis.png`** — grade com as 5 classes de menor F1-score. Cada linha é uma classe problemática; cada coluna é um exemplo que o modelo errou. O título de cada imagem mostra `Real:X / Pred:Y`. Use para entender visualmente o padrão dos erros: imagens ambíguas ou mal iluminadas são erros aceitáveis; imagens óbvias indicam limitação do descritor naquela categoria.
+
+### Como reusar o modelo treinado
+
+```python
+from src.predict import predict_image
+
+classe, confianca = predict_image("caminho/para/imagem.png")
+print(f"Classe: {classe}  |  Confiança: {confianca:.2%}")
+```
 
 Artefatos do modelo: `outputs/pca.joblib`, `outputs/scaler.joblib`, `outputs/svm.joblib`
 

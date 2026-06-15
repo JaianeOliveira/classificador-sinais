@@ -1,12 +1,13 @@
 import time
 from pathlib import Path
 
+import kagglehub
+
 from src.preprocess import load_dataset, load_test
 from src.features import extract_features
 from src.train import train
 from src.evaluate import evaluate
 
-DATA_DIR   = Path("data")
 OUTPUT_DIR = Path("outputs")
 
 
@@ -15,9 +16,13 @@ def main():
     print("Classificador de Sinais de Trânsito — HOG + SVM")
     print("=" * 60)
 
+    print("\n[0/5] Baixando dataset (usa cache se já baixou)...")
+    data_dir = Path(kagglehub.dataset_download("meowmeowmeowmeowmeow/gtsrb-german-traffic-sign"))
+    print(f"  Dataset em: {data_dir}")
+
     t = time.time()
     print("\n[1/5] Carregando treinamento...")
-    X_train, y_train = load_dataset(DATA_DIR)
+    X_train, y_train = load_dataset(data_dir)
     print(f"  X_train={X_train.shape}  y_train={y_train.shape}  [{time.time()-t:.1f}s]")
 
     t = time.time()
@@ -32,7 +37,7 @@ def main():
 
     t = time.time()
     print("\n[4/5] Carregando e processando teste...")
-    X_test, y_test = load_test(DATA_DIR)
+    X_test, y_test = load_test(data_dir)
     X_test_feat = extract_features(X_test)
     print(f"  X_test={X_test.shape}  features={X_test_feat.shape}  [{time.time()-t:.1f}s]")
 

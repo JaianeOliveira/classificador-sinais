@@ -1,5 +1,6 @@
 import cv2
 import numpy as np
+from joblib import Parallel, delayed
 from skimage.feature import hog, local_binary_pattern
 
 
@@ -24,8 +25,10 @@ def extract_lbp(image):
     return hist.astype(np.float64)
 
 
+def _extract_one(img):
+    return np.concatenate([extract_hog(img), extract_color_histogram(img), extract_lbp(img)])
+
+
 def extract_features(images):
-    return np.array([
-        np.concatenate([extract_hog(img), extract_color_histogram(img), extract_lbp(img)])
-        for img in images
-    ])
+    results = Parallel(n_jobs=-1)(delayed(_extract_one)(img) for img in images)
+    return np.array(results)
